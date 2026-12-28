@@ -1,0 +1,22 @@
+{
+  "name": "screensafe",
+  "version": "1.0.0",
+  "description": "Privacy mode for any website.",
+  "scripts": {
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.mjs && node tests/run.mjs",
+    "build": "tsc && node build.mjs",
+    "bench": "npm run build && node tests/bench.mjs",
+    "soak": "npm run build && node tests/soak.mjs",
+    "fixtures": "node tests/serve.mjs",
+    "format": "prettier --write src public tests build.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

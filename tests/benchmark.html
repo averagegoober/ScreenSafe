@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>ScreenSafe benchmark</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      margin: 2em;
+    }
+    p {
+      margin: 0.3em;
+    }
+  </style>
+  <h1>ScreenSafe benchmark</h1>
+  <button id="more">Append ten rows</button>
+  <button id="start">Start or stop chat</button>
+  <output id="result">Waiting for the protected scan…</output>
+  <main></main>
+  <script>
+    const feed = document.querySelector('main')
+    let next = 0,
+      timer
+    function addRows(count) {
+      const frag = document.createDocumentFragment()
+      while (count--) {
+        const row = document.createElement('p')
+        const i = ++next
+        row.textContent =
+          i % 5 === 0 ? 'Message from demo' + i + '@example.test' : 'Example message number ' + i
+        frag.append(row)
+      }
+      feed.append(frag)
+    }
+    const begin = performance.now()
+    addRows(2500) // 2,500 elements + 2,500 text nodes
+    const built = performance.now()
+    const guard = getComputedStyle(document.documentElement).opacity
+    const readyObserver = new MutationObserver(() => {
+      if (document.documentElement.hasAttribute('data-ss-ready')) {
+        const end = performance.now()
+        readyObserver.disconnect()
+        window.timing = {
+          fromBuildStart: end - begin,
+          fromBuildEnd: end - built,
+          guard,
+          masks: document.querySelectorAll('p[data-ss-mask]').length,
+        }
+        result.textContent = JSON.stringify(window.timing)
+      }
+    })
+    readyObserver.observe(document.documentElement, { attributes: true })
+    more.onclick = () => addRows(10)
+    start.onclick = () => {
+      if (timer) {
+        clearInterval(timer)
+        timer = 0
+        return
+      }
+      timer = setInterval(() => {
+        addRows(5)
+        for (let i = 0; i < 5; i++) feed.firstChild.remove()
+      }, 100)
+    }
+  </script>
+</html>

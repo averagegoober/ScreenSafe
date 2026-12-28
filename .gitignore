@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.test-extension/
+.bench-extension/
+.soak-extension/
+*.zip

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>demo@example.test</title>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 40px auto;
+      font: 16px/1.6 system-ui;
+      color: #18393d;
+    }
+    input,
+    button,
+    [contenteditable] {
+      padding: 8px;
+      margin: 5px;
+      border: 1px solid #888;
+      border-radius: 6px;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 70px;
+    }
+  </style>
+  <h1>ScreenSafe practice page</h1>
+  <p>Leave this public message visible.</p>
+  <p title="tooltip@example.test">Contact demo@example.test</p>
+  <p>Call +1 (415) 555-0123</p>
+  <p>Order #123456789012</p>
+  <p>Version 12.345.6789</p>
+  <p>2026-12-28</p>
+  <span itemprop="alternateName">Demo Username</span>
+  <span role="img" aria-label="Example avatar">🧑</span>
+  <p class="private">Pick this element, or use .private as a rule.</p>
+  <input id="field" value="user@example.test" />
+  <div contenteditable="true">Try editing 415-555-0133</div>
+  <div id="shadow"></div>
+  <iframe src="/frame.html"></iframe>
+  <button id="add">Add message</button
+  ><button id="edit">Change text</button>
+  <button id="navigate">Simulate navigation</button
+  ><button id="clear">Clear input</button>
+  <main><p>Public message</p></main>
+  <script>
+    shadow.attachShadow({ mode: 'open' }).innerHTML = '<span>shadow@example.test</span>'
+    const feed = document.querySelector('main')
+    add.onclick = () => feed.insertAdjacentHTML('beforeend', '<p>another@example.test</p>')
+    edit.onclick = () => (feed.firstChild.firstChild.data = 'phone 415-555-0123')
+    navigate.onclick = () => {
+      history.pushState({}, '', '#next')
+      feed.innerHTML = '<article>new@example.test</article>'
+      document.title = 'Updated name'
+    }
+    clear.onclick = () => (field.value = '')
+  </script>
+</html>

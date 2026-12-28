@@ -1,0 +1,76 @@
+{
+  "browser": "161.0.8219.4",
+  "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics     ",
+  "platform": "win32",
+  "units": "ms",
+  "coldFromDomConstruction": {
+    "n": 15,
+    "median": 35.8,
+    "p95": 50,
+    "max": 50
+  },
+  "coldFromDomBuilt": {
+    "n": 15,
+    "median": 34.1,
+    "p95": 47.3,
+    "max": 47.3
+  },
+  "coldSlices": {
+    "n": 46,
+    "median": 1.4,
+    "p95": 4.2,
+    "max": 4.3
+  },
+  "coldCollection": {
+    "n": 30,
+    "median": 0,
+    "p95": 0.1,
+    "max": 0.1
+  },
+  "tenRows": {
+    "n": 150,
+    "median": 0.3,
+    "p95": 0.4,
+    "max": 10.1
+  },
+  "batchSlices": {
+    "n": 150,
+    "median": 0.1,
+    "p95": 0.2,
+    "max": 9.6
+  },
+  "batchCollection": {
+    "n": 150,
+    "median": 0.1,
+    "p95": 0.2,
+    "max": 0.2
+  },
+  "burst5000": {
+    "elapsed": 82.90000000223517,
+    "coveredFrames": 3,
+    "slices": {
+      "n": 5,
+      "median": 4,
+      "p95": 4.1,
+      "max": 4.1
+    },
+    "collection": {
+      "n": 1,
+      "median": 0.2,
+      "p95": 0.2,
+      "max": 0.2
+    }
+  },
+  "field": {
+    "n": 120,
+    "median": 0.2,
+    "p95": 0.3,
+    "max": 0.4
+  },
+  "frameIntervalWhileScrolling": {
+    "n": 119,
+    "median": 6.9,
+    "p95": 7.1,
+    "max": 7.2
+  }
+}

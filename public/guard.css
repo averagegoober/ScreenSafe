@@ -1,0 +1,18 @@
+:root:not([data-ss-ready]),
+[data-ss-busy],
+[data-ss-wait],
+[data-ss-block],
+[data-ss-mask='solid'] {
+  opacity: 0 !important;
+  transition: none !important;
+  animation: none !important;
+}
+[data-ss-mask='blur'] {
+  filter: blur(12px) !important;
+  transition: none !important;
+}
+[data-ss-hover] {
+  outline: 3px solid #11c698 !important;
+  outline-offset: -3px !important;
+  cursor: crosshair !important;
+}
